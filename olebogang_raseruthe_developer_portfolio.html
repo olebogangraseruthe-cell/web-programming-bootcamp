@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olebogang Raseruthe | Dev Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Print styles for saving documentation or portfolio summary as PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-700">
+
+  <!-- Toast / Status Banner (replaces alert()) -->
+  <div id="statusToast" role="status" aria-live="polite"
+       class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl border border-slate-700 transition-all">
+    <div class="flex items-center gap-2.5">
+      <span id="toastDot" class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Action completed.</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight text-slate-900">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-sm font-extrabold text-white shadow-sm">
+          OR
+        </span>
+        <span class="text-base sm:text-lg">Olebogang<span class="text-brand-600">.dev</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#projects" class="hover:text-brand-600 transition-colors">Django Projects</a>
+        <a href="#docs" class="hover:text-brand-600 transition-colors">PDF &amp; Docs Explorer</a>
+        <a href="#foundations" class="hover:text-brand-600 transition-colors">JS Foundations</a>
+        <a href="#github-pages-guide" class="hover:text-brand-600 transition-colors">GitHub Pages Guide</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="printPageView()"
+                class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+          Print / Save PDF
+        </button>
+        <a href="https://github.com/olebogangraseruthe-cell/portfolio" target="_blank" rel="noopener noreferrer"
+           class="rounded-xl bg-brand-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors">
+          Portfolio Repo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-brand-50/40 to-slate-50 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 text-xs font-semibold text-brand-700 mb-5">
+              <span>Python &amp; Django</span>
+              <span>•</span>
+              <span>JavaScript Foundations</span>
+              <span>•</span>
+              <span>PythonAnywhere</span>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              Hi, I’m Olebogang 
+               — building practical web apps &amp; community tools.
+            </h1>
+            <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg max-w-3xl">
+              My coding journey began in <em>Introduction to Programming</em> using
+              <strong>JavaScript for Kids (Book 1)</strong> and <strong>JavaScript for Kids For Dummies (Book 2)</strong>,
+              where I launched my first portfolio on GitHub Pages. Today, I build full-stack
+              <strong>Python &amp; Django</strong> web applications—including <strong>Learning Log App</strong> and
+              <strong>ToolShare App</strong>—complete with technical documentation and live deployment workflows.
+            </p>
+
+            <!-- Quick Links & PythonAnywhere Slot -->
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#projects"
+                 class="rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-600/20 hover:bg-brand-700 transition-all">
+                Explore Django Projects
+              </a>
+              <a href="#docs"
+                 class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all">
+                Read Project Docs (PDFs)
+              </a>
+              <a href="https://olebogangraseruthe-cell.github.io/portfolio/" target="_blank" rel="noopener noreferrer"
+                 class="rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-100 transition-all">
+                Original GitHub Pages Site ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Hosting & URLs Card -->
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Deployment &amp; URLs</h2>
+                <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200">
+                  Django + WSGI
+                </span>
+              </div>
+
+              <div class="mt-4 space-y-3 text-sm">
+                <div>
+                  <span class="block text-xs font-medium text-slate-500">PythonAnywhere Account</span>
+                  <div class="mt-1 flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800 border border-slate-200">
+                    <span class="truncate" id="paUserUrl">https://www.pythonanywhere.com/user/olebogang/</span>
+                    <button type="button" onclick="copyText('https://www.pythonanywhere.com/user/olebogang/', 'PythonAnywhere User URL copied!')"
+                            class="no-print shrink-0 rounded bg-white px-2 py-1 text-[11px] font-sans font-semibold text-brand-600 border border-slate-200 hover:bg-brand-50">
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-medium text-slate-500">Live App Domain Slot</span>
+                  <div class="mt-1 flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800 border border-slate-200">
+                    <span class="truncate" id="paLiveUrl">https://olebogang.pythonanywhere.com/</span>
+                    <button type="button" onclick="copyText('https://olebogang.pythonanywhere.com/', 'Live PythonAnywhere URL copied!')"
+                            class="no-print shrink-0 rounded bg-white px-2 py-1 text-[11px] font-sans font-semibold text-brand-600 border border-slate-200 hover:bg-brand-50">
+                      Copy
+                    </button>
+                  </div>
+                  <p class="mt-1 text-[11px] text-slate-500">
+                    Note: PythonAnywhere supports one free web app URL per free account unless upgraded or mapped per subdomain.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Django Projects Section -->
+    <section id="projects" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Featured Applications</p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Python &amp; Django Projects
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+              Two full-stack Django applications built with authentication, relational models, server-side validation, and PythonAnywhere deployment workflows.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <!-- Project 1: Learning Log App -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="inline-block rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 border border-indigo-100">
+                    Project 01 • Django App
+                  </span>
+                  <h3 class="mt-3 text-xl font-bold text-slate-900">Learning Log App</h3>
+                </div>
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+                  Python / Django
+                </span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                A personal study and knowledge-tracking web application where users create learning topics, log dated study entries, manage their own notes securely, and track ongoing progress across subjects.
+              </p>
+
+              <!-- URLs Box -->
+              <div class="mt-4 space-y-2 rounded-xl bg-slate-50 p-3.5 border border-slate-200/80 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-500">GitHub Repo:</span>
+                  <a href="https://github.com/olebogangraseruthe-cell/django_project" target="_blank" rel="noopener noreferrer"
+                     class="truncate font-mono text-brand-600 hover:underline">
+                    github.com/olebogangraseruthe-cell/django_project ↗
+                  </a>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-500">PythonAnywhere User:</span>
+                  <span class="truncate font-mono text-slate-700">https://www.pythonanywhere.com/user/&lt;username&gt;/</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-500">Live Site Slot:</span>
+                  <span class="truncate font-mono text-slate-700">https://&lt;app-or-user&gt;.pythonanywhere.com/</span>
+                </div>
+              </div>
+
+              <!-- Key Highlights -->
+              <ul class="mt-4 space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
+                  Topic &amp; Entry models with user ownership and CRUD workflows
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
+                  Django authentication, templates, and WSGI hosting setup
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
+              <a href="https://github.com/olebogangraseruthe-cell/django_project" target="_blank" rel="noopener noreferrer"
+                 class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors">
+                View on GitHub
+              </a>
+              <button type="button" onclick="openDocTab('learning-log', 'use-case')"
+                      class="rounded-xl bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100 transition-colors">
+                Inspect Learning Log Doc
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: ToolShare App -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="inline-block rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-100">
+                    Project 02 • Community Platform
+                  </span>
+                  <h3 class="mt-3 text-xl font-bold text-slate-900">ToolShare App</h3>
+                </div>
+                <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 border border-emerald-200">
+                  Django 3.13 + Pillow
+                </span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                A peer-to-peer neighbourhood tool lending catalog where residents list tools with photos, search by keyword or category, request loans, and manage approvals and returns with atomic status updates.
+              </p>
+
+              <!-- URLs Box -->
+              <div class="mt-4 space-y-2 rounded-xl bg-slate-50 p-3.5 border border-slate-200/80 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-500">GitHub Repo:</span>
+                  <a href="https://github.com/olebogangraseruthe-cell/tools-sharing-app" target="_blank" rel="noopener noreferrer"
+                     class="truncate font-mono text-brand-600 hover:underline">
+                    github.com/olebogangraseruthe-cell/tools-sharing-app ↗
+                  </a>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-500">PythonAnywhere User:</span>
+                  <a href="https://www.pythonanywhere.com/user/olebogang/" target="_blank" rel="noopener noreferrer"
+                     class="truncate font-mono text-brand-600 hover:underline">
+                    pythonanywhere.com/user/olebogang/ ↗
+                  </a>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-500">Live Site Slot:</span>
+                  <a href="https://olebogang.pythonanywhere.com/" target="_blank" rel="noopener noreferrer"
+                     class="truncate font-mono text-brand-600 hover:underline">
+                    olebogang.pythonanywhere.com/ ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- Key Highlights -->
+              <ul class="mt-4 space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                  Search (?q=), category filters, photo uploads, &amp; 11 automated tests
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                  Atomic approval state transitions, email alerts, &amp; return tracking
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
+              <a href="https://github.com/olebogangraseruthe-cell/tools-sharing-app" target="_blank" rel="noopener noreferrer"
+                 class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors">
+                View on GitHub
+              </a>
+              <button type="button" onclick="openDocTab('toolshare', 'use-case')"
+                      class="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors">
+                Inspect ToolShare Doc
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive PDF & Documentation Explorer -->
+    <section id="docs" class="print-break border-y border-slate-200 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end mb-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Project Documentation</p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Learning Log &amp; ToolShare Documentation
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+              Browse the structured documentation across <strong>Use Case</strong>, <strong>Tech Design</strong>, <strong>Implementation</strong>, and <strong>User Guide</strong>, or copy/download the Markdown summary for your repository.
+            </p>
+          </div>
+
+          <!-- PDF Attachment Slot Notice & Export Actions -->
+          <div class="no-print flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="copyActiveDocMarkdown()"
+                    class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+              Copy Section Markdown
+            </button>
+            <button type="button" onclick="downloadActiveDocMarkdown()"
+                    class="rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700 transition-colors">
+              Download .md Doc
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Selector Tabs -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Select Project Documentation">
+            <button id="projTab-toolshare" role="tab" aria-selected="true" onclick="selectProject('toolshare')"
+                    class="rounded-xl bg-brand-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all">
+              ToolShare App PDF Docs
+            </button>
+            <button id="projTab-learning-log" role="tab" aria-selected="false" onclick="selectProject('learning-log')"
+                    class="rounded-xl bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-all">
+              Learning Log App PDF Docs
+            </button>
+          </div>
+
+          <!-- Section Sub-tabs -->
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Documentation Sections">
+            <button id="secTab-use-case" role="tab" aria-selected="true" onclick="selectSection('use-case')"
+                    class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors">
+              1. Use Case
+            </button>
+            <button id="secTab-tech-design" role="tab" aria-selected="false" onclick="selectSection('tech-design')"
+                    class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors">
+              2. Tech Design
+            </button>
+            <button id="secTab-implementation" role="tab" aria-selected="false" onclick="selectSection('implementation')"
+                    class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors">
+              3. Implementation
+            </button>
+            <button id="secTab-user-guide" role="tab" aria-selected="false" onclick="selectSection('user-guide')"
+                    class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors">
+              4. User Guide
+            </button>
+          </div>
+        </div>
+
+        <!-- Attached PDF Reference Bar -->
+        <div class="mt-4 flex flex-col justify-between gap-2 rounded-xl bg-amber-50/80 px-4 py-3 text-xs text-amber-900 border border-amber-200/80 sm:flex-row sm:items-center">
+          <div>
+            <span class="font-bold">PDF File Attachment Slot:</span>
+            <span id="pdfFileSlot" class="font-mono ml-1">ToolShare App Documentation.pdf</span>
+            <span class="ml-2 text-amber-800/80">— Place your PDF file in <code class="font-mono">./docs/</code> in your GitHub repo to link it directly.</span>
+          </div>
+          <span id="pdfPageCountBadge" class="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-900">
+            8 Pages • Full Spec
+          </span>
+        </div>
+
+        <!-- Dynamic Documentation Viewer -->
+        <div id="docContentContainer" class="mt-6 rounded-2xl border border-slate-200 bg-slate-50/60 p-6 sm:p-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Foundations / Early Coding Section -->
+    <section id="foundations" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Where It Started</p>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Introduction to Programming &amp; JavaScript Foundations
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600">
+            Before building Django web applications, I learned programming fundamentals—variables, conditionals, loops, functions, DOM interactivity, and basic web layout—through <strong>JavaScript for Kids (Book 1)</strong> and <strong>JavaScript for Kids For Dummies (Book 2)</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Book 1</span>
+            <h3 class="mt-2 text-lg font-bold text-slate-900">JavaScript for Kids</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Built core problem-solving habits: data types, arrays, loops, functions, interactive prompts, and browser-based mini-projects.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Book 2</span>
+            <h3 class="mt-2 text-lg font-bold text-slate-900">JavaScript For Kids For Dummies</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Expanded into structured logic, canvas/page manipulation, debugging, and organizing code for interactive web pages.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Original Portfolio</span>
+              <h3 class="mt-2 text-lg font-bold text-slate-900">GitHub Pages Starter</h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Published the initial portfolio on GitHub Pages and now upgrading it to showcase full-stack Python &amp; Django apps.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+              <a href="https://github.com/olebogangraseruthe-cell/portfolio" target="_blank" rel="noopener noreferrer"
+                 class="text-brand-600 hover:underline">
+                Portfolio Repo ↗
+              </a>
+              <a href="https://olebogangraseruthe-cell.github.io/portfolio/" target="_blank" rel="noopener noreferrer"
+                 class="text-brand-600 hover:underline">
+                Live GitHub Page ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Pages & PDF Attachment Guide -->
+    <section id="github-pages-guide" class="no-print border-t border-slate-200 bg-white py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-slate-200 bg-slate-900 p-6 sm:p-8 text-white shadow-lg">
+          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+            <div>
+              <span class="inline-block rounded-full bg-brand-500/20 px-3 py-1 text-xs font-semibold text-brand-200 border border-brand-400/30">
+                Update Workflow
+              </span>
+              <h2 class="mt-2 text-xl font-extrabold sm:text-2xl">
+                How to Update Your GitHub Pages Portfolio &amp; Attach Both PDFs
+              </h2>
+              <p class="mt-1.5 text-sm text-slate-300 max-w-3xl">
+                Save this page as <code class="font-mono text-brand-200">index.html</code> in <code class="font-mono text-brand-200">olebogangraseruthe-cell/portfolio</code>, add your two PDF files into a <code class="font-mono text-brand-200">docs/</code> folder, and push to GitHub.
+              </p>
+            </div>
+            <button type="button" onclick="downloadPortfolioHtml()"
+                    class="shrink-0 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+              Download index.html
+            </button>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 text-xs sm:text-sm">
+            <div class="rounded-xl bg-slate-800/90 p-4 border border-slate-700">
+              <div class="font-bold text-brand-300">1. Add PDFs to Repo</div>
+              <p class="mt-1 text-slate-300">
+                Create a <code class="font-mono">docs/</code> folder in your <code class="font-mono">portfolio</code> repo and upload <code class="font-mono">learning-log.pdf</code> and <code class="font-mono">toolshare.pdf</code>.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-800/90 p-4 border border-slate-700">
+              <div class="font-bold text-brand-300">2. Verify PythonAnywhere URLs</div>
+              <p class="mt-1 text-slate-300">
+                Replace any placeholder URLs with your exact PythonAnywhere user URL (<code class="font-mono">https://www.pythonanywhere.com/user/olebogang/</code>) and live app URLs.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-800/90 p-4 border border-slate-700">
+              <div class="font-bold text-brand-300">3. Push to GitHub Pages</div>
+              <p class="mt-1 text-slate-300">
+                Commit and push to <code class="font-mono">main</code>—GitHub Pages will serve your updated site at <code class="font-mono">olebogangraseruthe-cell.github.io/portfolio/</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-slate-50 py-8 text-xs sm:text-sm text-slate-600">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <p>© <span id="currentYear">2026</span> Olebogang Raseruthe • Built with HTML, Tailwind CSS &amp; Django</p>
+      <div class="flex flex-wrap items-center gap-4 font-medium">
+        <a href="https://github.com/olebogangraseruthe-cell/portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600">GitHub Portfolio</a>
+        <a href="https://github.com/olebogangraseruthe-cell/django_project" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600">Learning Log Repo</a>
+        <a href="https://github.com/olebogangraseruthe-cell/tools-sharing-app" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600">ToolShare Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Documentation dataset for both projects across the 4 requested sections
+    const DOCS_DATA = {
+      'toolshare': {
+        title: 'ToolShare App Documentation',
+        pdfName: 'ToolShare App Documentation.pdf',
+        badge: '8 Pages • Full Spec',
+        sections: {
+          'use-case': {
+            heading: '1. Use Case — ToolShare App',
+            markdown: `# ToolShare App — 1. Use Case\n\n- **Problem:** Neighbours own household and garden tools (drills, ladders, lawnmowers) that sit unused most of the year, while nearby residents buy duplicates for one-off projects.\n- **Target Audience:** Residents on a residential street needing a tool for a short project.\n- **Success Metric:** A neighbour lists a tool and another neighbour locates and requests it in under two minutes.\n- **Primary Actors:** Tool Owner & Tool Borrower (unified User account).\n- **Core User Stories:** Listing tools with photos/categories, keyword & category search, borrowing workflow, owner approval/decline/return controls, and email-backed registration.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">1. Use Case</h3>
+              <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Business Context &amp; Problem</h4>
+                  <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                    Neighbours own household and garden tools (drills, ladders, lawnmowers) that sit unused most of the year, while nearby residents buy duplicates for short projects. Informal community chat requests get buried quickly.
+                  </p>
+                  <p class="mt-2 text-xs font-semibold text-brand-700">
+                    Success Metric: List a tool and locate/request it in under two minutes.
+                  </p>
+                </div>
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Actors &amp; Core User Stories</h4>
+                  <ul class="mt-1.5 space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                    <li><strong>Tool Owner:</strong> Lists tools with photo, category, and description; approves/declines requests; marks items returned.</li>
+                    <li><strong>Tool Borrower:</strong> Searches by name (<code>?q=</code>) or category (<code>?category=</code>) and requests available tools.</li>
+                    <li><strong>Account &amp; Email:</strong> Registers with username, email, and password to coordinate pick-up and receive approval emails.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mt-4 rounded-xl bg-white p-4 border border-slate-200">
+                <h4 class="font-bold text-slate-800">Happy Path Flow</h4>
+                <ol class="mt-2 space-y-1 text-sm text-slate-600 list-decimal pl-5">
+                  <li>User registers or logs in, then navigates to <strong>Add a tool</strong> to create a listing with a photo.</li>
+                  <li>Another user searches by keyword or category, opens the tool detail page, and clicks <strong>Request this tool</strong> (creates a <em>Pending</em> request).</li>
+                  <li>Owner opens <strong>My tools</strong> and clicks <strong>Approve</strong> (emails borrower and switches tool status to <em>Borrowed</em>).</li>
+                  <li>Upon return, owner clicks <strong>Mark as returned</strong>, resetting status to <em>Available</em>.</li>
+                </ol>
+              </div>
+            `
+          },
+          'tech-design': {
+            heading: '2. Tech Design — ToolShare App',
+            markdown: `# ToolShare App — 2. Tech Design\n\n- **Stack:** Python 3.13 & Django, SQLite (db.sqlite3), Pillow (PIL) for image uploads, hosted on PythonAnywhere (olebogang.pythonanywhere.com).\n- **Models:** User (with required email), Tool (owner, name, category, description, photo, status), BorrowRequest (tool, borrower, status, requested_at).\n- **Security & Rules:** Server-side owner assignment, scoped lookups (404 for non-owners), atomic state transitions (transaction.atomic), and self/duplicate/borrowed request prevention.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">2. Tech Design</h3>
+              <div class="mt-4 space-y-4 text-sm text-slate-600">
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Architecture &amp; Stack</h4>
+                  <p class="mt-1.5">
+                    Built with <strong>Python 3.13 &amp; Django</strong>, <strong>SQLite</strong> (<code>db.sqlite3</code>), and <strong>Pillow (PIL)</strong> for validating uploaded tool photos, deployed on <strong>PythonAnywhere</strong> with WSGI and static/media mappings.
+                  </p>
+                </div>
+                <div class="rounded-xl bg-white p-4 border border-slate-200 overflow-x-auto">
+                  <h4 class="font-bold text-slate-800 mb-2">Data Models &amp; Key Routes</h4>
+                  <ul class="space-y-1.5 list-disc pl-5">
+                    <li><strong>Tool:</strong> <code>owner</code> (FK User), <code>name</code>, <code>category</code> (power, hand, garden, ladders, cleaning, other), <code>description</code>, <code>photo</code>, <code>status</code> (available, borrowed).</li>
+                    <li><strong>BorrowRequest:</strong> <code>tool</code> (FK Tool), <code>borrower</code> (FK User), <code>status</code> (pending, approved, declined), <code>requested_at</code>.</li>
+                    <li><strong>Routes:</strong> <code>/</code> (catalog), <code>/tools/&lt;pk&gt;/</code>, <code>/tools/add/</code>, <code>/tools/&lt;pk&gt;/request/</code>, <code>/requests/mine/</code>, <code>/tools/mine/</code>, <code>/requests/&lt;pk&gt;/approve/</code> &amp; <code>/decline/</code>, <code>/tools/&lt;pk&gt;/returned/</code>.</li>
+                  </ul>
+                </div>
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Security &amp; Business Logic</h4>
+                  <p class="mt-1.5">
+                    Enforces server-side ownership assignment, scoped <code>get_object_or_404</code> checks, <code>transaction.atomic()</code> on approval, and blocks self-requests, duplicate pending requests, and requests on borrowed tools.
+                  </p>
+                </div>
+              </div>
+            `
+          },
+          'implementation': {
+            heading: '3. Implementation — ToolShare App',
+            markdown: `# ToolShare App — 3. Implementation\n\n- **Repository:** https://github.com/olebogangraseruthe-cell/tools-sharing-app\n- **Structure:** config/ (settings.py, urls.py), tools/ (models.py, forms.py, views.py, urls.py, admin.py, tests.py), templates/ (base.html, registration/, tools/), media/, requirements.txt, manage.py.\n- **Production Setup:** Environment-driven SECRET_KEY, DEBUG, ALLOWED_HOSTS, HTTPS CSRF_TRUSTED_ORIGINS, collectstatic, and PythonAnywhere /static/ & /media/ mappings.\n- **Testing:** 11 automated tests in tools/tests.py covering search/category filters, auth redirects (302), borrow/approve/return flow, security rules (404/405), and email dispatch.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">3. Implementation</h3>
+              <div class="mt-4 space-y-4 text-sm text-slate-600">
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Repository Layout</h4>
+                  <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3.5 font-mono text-xs text-slate-100">tools-sharing-app/
+├── config/          # settings.py, urls.py, wsgi.py
+├── tools/           # models.py, forms.py, views.py, urls.py, admin.py, tests.py (11 tests)
+├── templates/       # base.html, registration/, tools/
+├── media/           # User-uploaded tool images (excluded from Git)
+├── requirements.txt # Django, Pillow
+└── manage.py</pre>
+                </div>
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Deployment &amp; Automated Verification</h4>
+                  <p class="mt-1.5">
+                    Configured for PythonAnywhere using environment variables, <code>CSRF_TRUSTED_ORIGINS</code>, <code>STATIC_ROOT</code>, <code>MEDIA_ROOT</code>, <code>migrate</code>, <code>collectstatic</code>, and 11 unit/integration tests via <code>python manage.py test</code>.
+                  </p>
+                </div>
+              </div>
+            `
+          },
+          'user-guide': {
+            heading: '4. User Guide — ToolShare App',
+            markdown: `# ToolShare App — 4. User Guide\n\n- **Browse & Register:** Visit the live site, search by keyword or category, view tool details, or register with username, email, and password.\n- **Borrow a Tool:** Open an Available tool detail page, click Request this tool, track status in My requests, and coordinate pick-up via email once Approved.\n- **List & Manage Tools:** Click Add a tool to upload details and a photo; review incoming requests in My tools (Approve or Decline); click Mark as returned when finished.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">4. User Guide</h3>
+              <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 text-sm text-slate-600">
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Getting Started</h4>
+                  <p class="mt-1.5">Browse public listings by keyword or category, or register an account with a valid email address so neighbours can coordinate tool pick-up.</p>
+                </div>
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Borrowing a Tool</h4>
+                  <p class="mt-1.5">Log in, open an <em>Available</em> tool, click <strong>Request this tool</strong>, check <strong>My requests</strong>, and watch for the approval email with owner contact details.</p>
+                </div>
+                <div class="rounded-xl bg-white p-4 border border-slate-200">
+                  <h4 class="font-bold text-slate-800">Lending &amp; Returns</h4>
+                  <p class="mt-1.5">Use <strong>Add a tool</strong> to publish items, <strong>My tools</strong> to <em>Approve</em> or <em>Decline</em> requests, and <strong>Mark as returned</strong> when the item comes back.</p>
+                </div>
+              </div>
+            `
+          }
+        }
+      },
+      'learning-log': {
+        title: 'Learning Log App Documentation',
+        pdfName: 'learning log doc.pdf',
+        badge: '6 Pages • App Spec',
+        sections: {
+          'use-case': {
+            heading: '1. Use Case — Learning Log App',
+            markdown: `# Learning Log App — 1. Use Case\n\n- **Goal:** Provide a structured web application where users record topics they are studying and log dated entries of what they learned.\n- **Actors:** Guest (registers/logs in) and Authenticated Learner (creates/edits topics and entries).\n- **Core Flows:** Register/login, create a new topic, add study entries, review progress over time, and manage personal records.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">1. Use Case</h3>
+              <div class="mt-4 rounded-xl bg-white p-4 border border-slate-200 text-sm text-slate-600 space-y-2">
+                <p><strong>Goal:</strong> Help learners organize study topics and log dated notes/entries in a clean Django web application.</p>
+                <p><strong>Actors:</strong> Visitors/Guests (account registration &amp; login) and Authenticated Users (creating topics, adding entries, managing their own study records).</p>
+                <p><strong>Core User Flows:</strong> Sign up/log in → Create a learning topic → Add new entries documenting progress → Browse topics and entries → Edit or update records.</p>
+              </div>
+            `
+          },
+          'tech-design': {
+            heading: '2. Tech Design — Learning Log App',
+            markdown: `# Learning Log App — 2. Tech Design\n\n- **Architecture:** Django MVT (Models, Views, Templates) with relational Topic and Entry models linked to Django's User model.\n- **Routing & Auth:** Clean URLs for home/topics, individual topic pages, adding topics/entries, and user authentication views.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">2. Tech Design</h3>
+              <div class="mt-4 rounded-xl bg-white p-4 border border-slate-200 text-sm text-slate-600 space-y-2">
+                <p><strong>Architecture:</strong> Built on Django's Model-View-Template (MVT) pattern with SQLite storage, Django templates, and built-in authentication.</p>
+                <p><strong>Core Models:</strong> <code>Topic</code> (title, date_added, owner) and <code>Entry</code> (topic ForeignKey, text, date_added), ensuring users only access or modify authorized data.</p>
+              </div>
+            `
+          },
+          'implementation': {
+            heading: '3. Implementation — Learning Log App',
+            markdown: `# Learning Log App — 3. Implementation\n\n- **Repository:** https://github.com/olebogangraseruthe-cell/django_project\n- **Deployment:** Configured with migrations, static files, and PythonAnywhere WSGI hosting.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">3. Implementation</h3>
+              <div class="mt-4 rounded-xl bg-white p-4 border border-slate-200 text-sm text-slate-600 space-y-2">
+                <p><strong>Repository:</strong> <a href="https://github.com/olebogangraseruthe-cell/django_project" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">github.com/olebogangraseruthe-cell/django_project</a></p>
+                <p><strong>Workflow:</strong> Model definitions, Django forms for topics and entries, view rendering, URL routing, database migrations, and PythonAnywhere web app configuration.</p>
+              </div>
+            `
+          },
+          'user-guide': {
+            heading: '4. User Guide — Learning Log App',
+            markdown: `# Learning Log App — 4. User Guide\n\n- **Start:** Register an account and log in.\n- **Create Topics:** Add a new topic for a subject or skill you are learning.\n- **Log Entries:** Open a topic and add entries whenever you complete a lesson or milestone.`,
+            html: `
+              <h3 class="text-xl font-bold text-slate-900">4. User Guide</h3>
+              <div class="mt-4 rounded-xl bg-white p-4 border border-slate-200 text-sm text-slate-600 space-y-2">
+                <ol class="list-decimal pl-5 space-y-1">
+                  <li><strong>Register &amp; Log In:</strong> Create a user account or sign in with existing credentials.</li>
+                  <li><strong>Add a Topic:</strong> Create a new topic (e.g., Django Models, Python Lists) to group your notes.</li>
+                  <li><strong>Add Entries:</strong> Select a topic and submit new entries as you study and practice.</li>
+                </ol>
+              </div>
+            `
+          }
+        }
+      }
+    };
+
+    let activeProject = 'toolshare';
+    let activeSection = 'use-case';
+
+    function renderDocView() {
+      const proj = DOCS_DATA[activeProject];
+      const sec = proj.sections[activeSection];
+
+      // Update project tabs
+      ['toolshare', 'learning-log'].forEach((id) => {
+        const btn = document.getElementById(`projTab-${id}`);
+        const isSelected = id === activeProject;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = isSelected
+          ? 'rounded-xl bg-brand-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all'
+          : 'rounded-xl bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-all';
+      });
+
+      // Update section tabs
+      ['use-case', 'tech-design', 'implementation', 'user-guide'].forEach((id) => {
+        const btn = document.getElementById(`secTab-${id}`);
+        const isSelected = id === activeSection;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = isSelected
+          ? 'rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors'
+          : 'rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors';
+      });
+
+      document.getElementById('pdfFileSlot').textContent = proj.pdfName;
+      document.getElementById('pdfPageCountBadge').textContent = proj.badge;
+      document.getElementById('docContentContainer').innerHTML = sec.html;
+    }
+
+    function selectProject(projectKey) {
+      if (DOCS_DATA[projectKey]) {
+        activeProject = projectKey;
+        renderDocView();
+      }
+    }
+
+    function selectSection(sectionKey) {
+      if (DOCS_DATA[activeProject]?.sections[sectionKey]) {
+        activeSection = sectionKey;
+        renderDocView();
+      }
+    }
+
+    function openDocTab(projectKey, sectionKey) {
+      selectProject(projectKey);
+      selectSection(sectionKey);
+      document.getElementById('docs')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('statusToast');
+      const dot = document.getElementById('toastDot');
+      const msg = document.getElementById('toastMessage');
+      if (!toast || !dot || !msg) return;
+
+      msg.textContent = message;
+      dot.className = isError
+        ? 'h-2.5 w-2.5 rounded-full bg-rose-400'
+        : 'h-2.5 w-2.5 rounded-full bg-emerald-400';
+      toast.classList.remove('hidden');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function copyText(text, successMessage = 'Copied to clipboard!') {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Could not copy automatically.', true);
+      }
+    }
+
+    function copyActiveDocMarkdown() {
+      const md = DOCS_DATA[activeProject]?.sections[activeSection]?.markdown || '';
+      copyText(md, 'Documentation section copied as Markdown!');
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${filename}`);
+      } catch (err) {
+        showToast('Download failed in this browser context.', true);
+      }
+    }
+
+    function downloadActiveDocMarkdown() {
+      const md = DOCS_DATA[activeProject]?.sections[activeSection]?.markdown || '';
+      downloadFile(`${activeProject}-${activeSection}.md`, md, 'text/markdown;charset=utf-8');
+    }
+
+    function downloadPortfolioHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      downloadFile('index.html', htmlContent, 'text/html;charset=utf-8');
+    }
+
+    function printPageView() {
+      window.print();
+    }
+
+    // Initialize year and default documentation view
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+      renderDocView();
+    });
+  </script>
+</body>
+</html>
